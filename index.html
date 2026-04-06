@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="km" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>សម្បត្តិមហាសាល — គ្រឿងសំណង់ · កសិកម្ម · ដែក</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&family=Noto+Sans+KH:wght@400;700&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   ROOT & THEME
+═══════════════════════════════════════════ */
+:root{
+  --gold:#c8962a;--gold-lt:#e8b84b;--gold-dk:#9a7020;
+  --red:#b5351f;--red-lt:#d94f35;
+  --font-kh:'Kantumruy Pro',sans-serif;
+  --font-display:'Moul',serif;
+  --font-en:'DM Sans',sans-serif;
+  --font-title:'Playfair Display',serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --r:8px;--r-lg:16px;
+  --nav:70px;
+}
+[data-theme="dark"]{
+  --bg:#0c0c10;--bg2:#111116;--bg3:#18181f;
+  --border:#22222c;--border2:#2c2c3a;
+  --text:#dddde8;--muted:#8a8aa2;--white:#fff;
+  --card:#141419;--shadow:rgba(0,0,0,.5);
+}
+[data-theme="light"]{
+  --bg:#f5f4f0;--bg2:#ffffff;--bg3:#eeecea;
+  --border:#dddbd5;--border2:#ccc9c0;
+  --text:#1a1a22;--muted:#5a5a62;--white:#1a1a22;--card:#fff;
+  --shadow:rgba(0,0,0,.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:17px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-kh);line-height:1.8;overflow-x:hidden;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block;object-fit:cover}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,textarea,select{font-family:inherit;border:none;outline:none}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+.container{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.section{padding:6rem 0}
+.section-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:.35rem 1rem;border-radius:100px;margin-bottom:1.2rem}
+.section-title{font-family:var(--font-display);font-size:clamp(1.6rem,3.5vw,2.8rem);color:var(--white);line-height:1.35;margin-bottom:1rem}
+.section-title em{font-style:normal;-webkit-text-stroke:1.5px var(--gold);color:transparent}
+.section-sub{font-size:1.05rem;color:var(--muted);line-height:2;max-width:560px}
+.s-center{text-align:center}.s-center .section-sub{margin:0 auto}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:.95rem;font-weight:600;padding:.75rem 1.8rem;border-radius:var(--r);transition:all .25s var(--ease);white-space:nowrap;cursor:pointer}
+.btn-gold{background:var(--gold);color:#000}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,150,42,.3)}
+.btn-outline{background:transparent;border:1.5px solid var(--border2);color:var(--text)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-lg{padding:1rem 2.4rem;font-size:1.05rem}
+.btn-sm{padding:.5rem 1.2rem;font-size:.88rem}
+.btn-full{width:100%}
+
+/* ═══════════════════════════════════════════
+   LANG TEXT — default KM, EN hidden
+═══════════════════════════════════════════ */
+.t-km{display:inline}
+.t-en{display:none}
+html[lang="en"] .t-km{display:none}
+html[lang="en"] .t-en{display:inline}
+html[lang="en"] body{font-family:var(--font-en)}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;transition:background .3s,border .3s}
+.nav.scrolled{background:rgba(12,12,16,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+[data-theme="light"] .nav.scrolled{background:rgba(245,244,240,.95)}
+.nav-logo{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display);font-size:1.05rem;color:var(--white)}
+.nav-logo-icon{width:38px;height:38px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:.95rem;font-weight:500;color:var(--muted);transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-controls{display:flex;align-items:center;gap:.8rem}
+.nav-burger{display:none;flex-direction:column;gap:5px;padding:4px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--text);transition:all .3s;border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:var(--nav);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:1.5rem;flex-direction:column;gap:1rem;z-index:999}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1.1rem;font-weight:500;color:var(--text);padding:.6rem 0;border-bottom:1px solid var(--border)}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:0 2.5rem}
+.hero-bg{position:absolute;inset:0}
+.hero-bg-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80');background-size:cover;background-position:center;opacity:.12;transition:opacity .3s}
+[data-theme="light"] .hero-bg-img{opacity:.08}
+.hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 70% 40%,rgba(200,150,42,.09),transparent 65%),radial-gradient(ellipse 50% 60% at 10% 80%,rgba(181,53,31,.06),transparent 60%)}
+.hero-bg::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(200,150,42,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,150,42,.04) 1px,transparent 1px);background-size:80px 80px}
+.hero-bottom-fade{position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,var(--bg),transparent);z-index:1}
+.hero-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hs{position:absolute;border:1px solid rgba(200,150,42,.1);border-radius:50%;animation:floatS 9s ease-in-out infinite}
+.hs1{width:600px;height:600px;top:-150px;right:-100px}
+.hs2{width:300px;height:300px;bottom:5%;right:20%;animation-delay:3s;border-color:rgba(181,53,31,.08)}
+.hs3{width:180px;height:180px;top:35%;right:8%;animation-delay:6s}
+@keyframes floatS{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(4deg)}}
+.hero-content{position:relative;z-index:2;max-width:800px;animation:fadeUp .9s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{display:flex;align-items:center;gap:1rem;font-size:.82rem;font-weight:700;letter-spacing:.2em;color:var(--gold);margin-bottom:1.5rem}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+.hero-title{margin-bottom:1.5rem}
+.hero-title-main{display:block;font-family:var(--font-display);font-size:clamp(3.5rem,10vw,8rem);color:var(--white);line-height:1;padding:50px 0}
+.hero-title-outline{display:block;font-family:var(--font-display);font-size:clamp(3rem,8vw,6.5rem);-webkit-text-stroke:2px var(--gold);color:transparent;line-height:1.1}
+.hero-title-en-main{display:none;font-family:var(--font-title);font-size:clamp(2.5rem,7vw,6rem);color:var(--white);line-height:1.1;font-weight:900}
+.hero-title-en-sub{display:none;font-family:var(--font-en);font-size:clamp(1rem,2.5vw,1.5rem);color:var(--gold);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:.5rem}
+/* Fixed selector — was missing html[lang="en"] on second part */
+html[lang="en"] .hero-title-main,
+html[lang="en"] .hero-title-outline{display:none}
+html[lang="en"] .hero-title-en-main,
+html[lang="en"] .hero-title-en-sub{display:block}
+.hero-sub{font-size:1.1rem;color:var(--muted);line-height:2;max-width:560px;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.hero-badges{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.hbadge{display:flex;flex-direction:column}
+.hbadge-num{font-family:var(--font-display);font-size:2rem;color:var(--gold);line-height:1}
+.hbadge-lbl{font-size:.85rem;color:var(--muted);font-weight:500;margin-top:.25rem}
+.hbadge-div{width:1px;height:36px;background:var(--border2)}
+.hero-scroll{position:absolute;bottom:3rem;right:2.5rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.hero-scroll span{font-size:.7rem;letter-spacing:.2em;color:var(--muted);writing-mode:vertical-rl}
+.hero-scroll-line{width:1px;height:55px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollL 2s ease-in-out infinite}
+@keyframes scrollL{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.5;transform:scaleY(.5)}}
+
+/* ═══════════════════════════════════════════
+   TICKER
+═══════════════════════════════════════════ */
+.ticker{overflow:hidden;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.9rem 0}
+.ticker-track{display:flex;gap:2rem;width:max-content;animation:tick 35s linear infinite;align-items:center}
+.ticker-track span{font-size:1.1rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.ticker-track .dot{color:var(--gold);font-size:.55rem}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════════
+   STATS BANNER
+═══════════════════════════════════════════ */
+.stats{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 0;position:relative;overflow:hidden}
+.stats::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(200,150,42,.05),transparent)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:2.5rem 2rem;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--font-display);font-size:3rem;color:var(--gold);line-height:1}
+.stat-suf{font-family:var(--font-display);font-size:2rem;color:var(--gold)}
+.stat-lbl{display:block;font-size:1rem;color:var(--muted);margin-top:.6rem;font-weight:500}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about{background:var(--bg)}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(200,150,42,.3),transparent 60%)}
+.about-badge{position:absolute;bottom:1.5rem;left:1.5rem;background:rgba(12,12,16,.9);border:1px solid var(--gold);border-radius:var(--r);padding:1rem 1.5rem;backdrop-filter:blur(10px)}
+.about-badge-num{display:block;font-family:var(--font-display);font-size:2rem;color:var(--gold);line-height:1}
+.about-badge-lbl{font-size:.9rem;color:var(--muted)}
+.about-cert{position:absolute;top:1.5rem;right:1.5rem;background:rgba(12,12,16,.9);border:1px solid var(--gold);border-radius:var(--r);padding:.8rem 1.2rem;backdrop-filter:blur(10px);display:flex;align-items:center;gap:.6rem}
+.about-cert-icon{font-size:1.4rem}
+.about-cert-text{font-size:.85rem;color:var(--gold);font-weight:700}
+.about-text .section-title{margin-bottom:1rem}
+.about-lead{font-size:1.05rem;color:var(--text);line-height:2;margin-bottom:1rem}
+.about-body{font-size:1rem;color:var(--muted);line-height:2;margin-bottom:2rem}
+.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pillar{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem;transition:border-color .2s,transform .2s}
+.pillar:hover{border-color:var(--gold);transform:translateY(-2px)}
+.pillar-icon{font-size:1.4rem;margin-bottom:.4rem}
+.pillar strong{display:block;font-family:var(--font-display);font-size:.95rem;color:var(--white);margin-bottom:.3rem}
+.pillar span{font-size:.9rem;color:var(--muted)}
+
+/* ═══════════════════════════════════════════
+   PRODUCT CATEGORIES
+═══════════════════════════════════════════ */
+.products{background:var(--bg2)}
+.prod-tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.prod-tab{font-size:.95rem;font-weight:600;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:100px;padding:.6rem 1.5rem;cursor:pointer;transition:all .2s}
+.prod-tab:hover{border-color:var(--gold);color:var(--gold)}
+.prod-tab.active{background:var(--gold);border-color:var(--gold);color:#000}
+
+/* Category Panels */
+.cat-panel{display:none}
+.cat-panel.active{display:block}
+.cat-header{display:flex;align-items:center;gap:1.5rem;margin-bottom:2.5rem;padding:2rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg)}
+.cat-icon-big{width:64px;height:64px;background:var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.cat-header-text h3{font-family:var(--font-display);font-size:1.3rem;color:var(--white);margin-bottom:.4rem}
+.cat-header-text p{font-size:1rem;color:var(--muted);line-height:1.9}
+
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.prod-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.prod-card:hover{transform:translateY(-5px);border-color:rgba(200,150,42,.4);box-shadow:0 16px 40px var(--shadow)}
+.prod-img{height:180px;overflow:hidden;position:relative}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.prod-card:hover .prod-img img{transform:scale(1.06)}
+.prod-img-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3.5rem;opacity:.2;background:var(--bg3)}
+.prod-body{padding:1.2rem}
+.prod-name{font-family:var(--font-display);font-size:1rem;color:var(--white);margin-bottom:.35rem}
+.prod-desc{font-size:.9rem;color:var(--muted);line-height:1.7}
+
+/* ═══════════════════════════════════════════
+   WHY CHOOSE US
+═══════════════════════════════════════════ */
+.why{background:var(--bg)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.why-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.why-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.why-card:hover::before{transform:scaleX(1)}
+.why-icon{font-size:2.2rem;margin-bottom:1.2rem;display:block}
+.why-card h4{font-family:var(--font-display);font-size:1.05rem;color:var(--white);margin-bottom:.6rem}
+.why-card p{font-size:.98rem;color:var(--muted);line-height:1.9}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+.contact{background:var(--bg2)}
+.contact-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start}
+.contact-info .section-title{margin-bottom:1rem}
+.contact-info>p{font-size:1rem;color:var(--muted);line-height:2;margin-bottom:2rem}
+.contact-details{display:flex;flex-direction:column;gap:1.2rem;margin-bottom:2rem}
+.cd{display:flex;align-items:flex-start;gap:1rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem;transition:border-color .2s}
+.cd:hover{border-color:var(--gold)}
+.cd-icon{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.cd-body strong{display:block;font-family:var(--font-display);font-size:.95rem;color:var(--white);margin-bottom:.3rem}
+.cd-body span,.cd-body a{font-size:1rem;color:var(--muted);display:block;line-height:1.8}
+.cd-body a:hover{color:var(--gold)}
+.tg-btn{display:inline-flex;align-items:center;gap:.6rem;background:#229ED9;color:#fff;padding:.65rem 1.4rem;border-radius:var(--r);font-size:.95rem;font-weight:600;transition:all .2s;margin-top:.4rem}
+.tg-btn:hover{background:#1a8dc0;transform:translateY(-1px)}
+
+/* Map */
+.map-wrap{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);height:400px}
+.map-wrap iframe{width:100%;height:100%;border:0}
+
+/* ═══════════════════════════════════════════
+   CTA BANNER
+═══════════════════════════════════════════ */
+.cta{position:relative;padding:7rem 0;text-align:center;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:var(--bg3)}
+.cta-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(200,150,42,.1),transparent);background-image:linear-gradient(rgba(200,150,42,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,150,42,.04) 1px,transparent 1px);background-size:60px 60px}
+.cta .container{position:relative;z-index:1}
+.cta h2{font-family:var(--font-display);font-size:clamp(1.8rem,5vw,3.5rem);color:var(--white);margin-bottom:.8rem}
+.cta h2 em{font-style:normal;-webkit-text-stroke:1.5px var(--gold);color:transparent}
+.cta p{font-size:1.05rem;color:var(--muted);max-width:500px;margin:0 auto 2.5rem;line-height:2}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.footer{background:var(--bg);border-top:1px solid var(--border);padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand-logo{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display);font-size:1.05rem;color:var(--white);margin-bottom:1rem}
+.footer-brand p{font-size:.95rem;color:var(--muted);line-height:2;max-width:280px;margin-bottom:1.5rem}
+.footer-social{display:flex;gap:.6rem}
+.social-btn{width:36px;height:36px;border:1px solid var(--border2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--muted);transition:all .2s}
+.social-btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+.footer-col h5{font-family:var(--font-display);font-size:.95rem;color:var(--white);margin-bottom:1.2rem}
+.footer-col ul{display:flex;flex-direction:column;gap:.7rem}
+.footer-col a{font-size:.95rem;color:var(--muted);transition:color .2s;display:flex;align-items:center;gap:.4rem}
+.footer-col a::before{content:'—';font-size:.6rem;color:var(--border2);transition:color .2s}
+.footer-col a:hover{color:var(--gold)}
+.footer-col a:hover::before{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.footer-bottom p{font-size:.88rem;color:var(--muted)}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1100px){
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .about-layout{grid-template-columns:1fr;gap:3rem}
+  .contact-layout{grid-template-columns:1fr;gap:3rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-item:nth-child(odd){border-right:1px solid var(--border)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .hero{padding:0 1.5rem}
+  .nav{padding:0 1.5rem}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .cta-btns{flex-direction:column;align-items:center}
+  .about-pillars{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .map-wrap{height:280px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:400px){
+  .prod-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ NAVBAR ════════════ -->
+<header class="nav" id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🏗</div>
+    <span class="t-km">សម្បត្តិមហាសាល</span>
+    <span class="t-en">Sambath Mohasal</span>
+  </div>
+  <nav class="nav-links">
+    <a href="#about"><span class="t-km">អំពីយើង</span><span class="t-en">About</span></a>
+    <a href="#products"><span class="t-km">ផលិតផល</span><span class="t-en">Products</span></a>
+    <a href="#why"><span class="t-km">ហេតុអ្វីជ្រើសយើង</span><span class="t-en">Why Us</span></a>
+    <a href="#contact"><span class="t-km">ទំនាក់ទំនង</span><span class="t-en">Contact</span></a>
+  </nav>
+  <div class="nav-controls">
+    <a href="tel:012439073" class="btn btn-gold btn-sm" style="display:none" id="nav-call">
+      <span class="t-km">ទូរស័ព្ទ</span><span class="t-en">Call</span>
+    </a>
+  </div>
+  <button class="nav-burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()"><span class="t-km">អំពីយើង</span><span class="t-en">About</span></a>
+  <a href="#products" onclick="closeMenu()"><span class="t-km">ផលិតផល</span><span class="t-en">Products</span></a>
+  <a href="#why" onclick="closeMenu()"><span class="t-km">ហេតុអ្វីជ្រើសយើង</span><span class="t-en">Why Us</span></a>
+  <a href="#contact" onclick="closeMenu()"><span class="t-km">ទំនាក់ទំនង</span><span class="t-en">Contact</span></a>
+  <a href="tel:012439073" style="color:var(--gold);font-weight:700">📞 012 439 073</a>
+</div>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-img"></div>
+  </div>
+  <div class="hero-shapes">
+    <div class="hs hs1"></div>
+    <div class="hs hs2"></div>
+    <div class="hs hs3"></div>
+  </div>
+  <div class="hero-bottom-fade"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">
+      <span class="t-km">គ្រឿងសំណង់ · កសិកម្ម · ដែក · ២៤/៧</span>
+      <span class="t-en">Construction · Agriculture · Steel · 24/7</span>
+    </p>
+    <div class="hero-title">
+      <span class="hero-title-main">សម្បត្តិ</span>
+      <span class="hero-title-outline">មហាសាល</span>
+      <span class="hero-title-en-main">Sambath<br>Mohasal</span>
+      <span class="hero-title-en-sub">Construction · Agriculture · Steel</span>
+    </div>
+    <p class="hero-sub">
+      <span class="t-km">ហាងលក់គ្រឿងសំណង់ គ្រឿងកសិកម្ម និង គ្រឿងដែក គ្រប់ប្រភេទ — គុណភាពខ្ពស់ តម្លៃសមរម្យ ប្រើ​ក្នុង​ ២០ ឆ្នាំ​ ទទួល​ការ​ជឿ​ទុក​ចិត្ត​ ពី​ អតិថិជន​ ជាង ​ ៣០០០​ នាក់​។</span>
+      <span class="t-en">Your trusted supplier for construction materials, agricultural equipment, and steel products — quality guaranteed, serving over 3,000+ customers for 20+ years.</span>
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-gold btn-lg">
+        <span class="t-km">មើលផលិតផល</span><span class="t-en">View Products</span>
+      </a>
+      <a href="#contact" class="btn btn-outline btn-lg">
+        <span class="t-km">ទំនាក់ទំនង​យើង</span><span class="t-en">Contact Us</span>
+      </a>
+    </div>
+    <div class="hero-badges">
+      <div class="hbadge">
+        <span class="hbadge-num">20+</span>
+        <span class="hbadge-lbl t-km">ឆ្នាំបទពិសោធ</span>
+        <span class="hbadge-lbl t-en">Years Experience</span>
+      </div>
+      <div class="hbadge-div"></div>
+      <div class="hbadge">
+        <span class="hbadge-num">3000+</span>
+        <span class="hbadge-lbl t-km">អតិថិជន</span>
+        <span class="hbadge-lbl t-en">Customers</span>
+      </div>
+      <div class="hbadge-div"></div>
+      <div class="hbadge">
+        <span class="hbadge-num">24/7</span>
+        <span class="hbadge-lbl t-km">ពេលវេលា</span>
+        <span class="hbadge-lbl t-en">Open Always</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="t-km">រំកិល</span>
+    <span class="t-en">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════ TICKER ════════════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>គ្រួស</span><span class="dot">◆</span>
+    <span>ខ្សាច់</span><span class="dot">◆</span>
+    <span>ថ្ម</span><span class="dot">◆</span>
+    <span>ស៊ីម៉ង់ត៍</span><span class="dot">◆</span>
+    <span>ឥដ្ឋ</span><span class="dot">◆</span>
+    <span>ក្បឿង</span><span class="dot">◆</span>
+    <span>ធុងទឹក</span><span class="dot">◆</span>
+    <span>ការ៉ូ</span><span class="dot">◆</span>
+    <span>ថ្នាំលាប</span><span class="dot">◆</span>
+    <span>ទ្វារដែក</span><span class="dot">◆</span>
+    <span>ដែក ISI</span><span class="dot">◆</span>
+    <span>ស័ង្កសី</span><span class="dot">◆</span>
+    <span>ទុយយោ PE</span><span class="dot">◆</span>
+    <span>ទុយយោអង្កាញ់</span><span class="dot">◆</span>
+    <span>ខ្សែរភ្លើង</span><span class="dot">◆</span>
+    <span>លួស</span><span class="dot">◆</span>
+    <span>វីស</span><span class="dot">◆</span>
+    <span>ធូបផ្សា</span><span class="dot">◆</span>
+    <span>គ្រួស</span><span class="dot">◆</span>
+    <span>ខ្សាច់</span><span class="dot">◆</span>
+    <span>ថ្ម</span><span class="dot">◆</span>
+    <span>ស៊ីម៉ង់ត៍</span><span class="dot">◆</span>
+    <span>ឥដ្ឋ</span><span class="dot">◆</span>
+    <span>ក្បឿង</span><span class="dot">◆</span>
+    <span>ធុងទឹក</span><span class="dot">◆</span>
+    <span>ការ៉ូ</span><span class="dot">◆</span>
+    <span>ថ្នាំលាប</span><span class="dot">◆</span>
+    <span>ទ្វារដែក</span><span class="dot">◆</span>
+    <span>ដែក ISI</span><span class="dot">◆</span>
+    <span>ស័ង្កសី</span><span class="dot">◆</span>
+    <span>ទុយយោ PE</span><span class="dot">◆</span>
+    <span>ទុយយោអង្កាញ់</span><span class="dot">◆</span>
+    <span>ខ្សែរភ្លើង</span><span class="dot">◆</span>
+    <span>លួស</span><span class="dot">◆</span>
+    <span>វីស</span><span class="dot">◆</span>
+    <span>ធូបផ្សា</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ════════════ STATS ════════════ -->
+<div class="stats" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div><span class="stat-num" data-target="20">20</span><span class="stat-suf">+</span></div>
+        <span class="stat-lbl t-km">ឆ្នាំបទពិសោធ</span>
+        <span class="stat-lbl t-en">Years Experience</span>
+      </div>
+      <div class="stat-item reveal">
+        <div><span class="stat-num" data-target="3000">3000</span><span class="stat-suf">+</span></div>
+        <span class="stat-lbl t-km">អតិថិជនទុកចិត្ត</span>
+        <span class="stat-lbl t-en">Trusted Customers</span>
+      </div>
+      <div class="stat-item reveal">
+        <div><span class="stat-num" data-target="300">300</span><span class="stat-suf">+</span></div>
+        <span class="stat-lbl t-km">ប្រភេទផលិតផល</span>
+        <span class="stat-lbl t-en">Product Types</span>
+      </div>
+      <div class="stat-item reveal">
+        <div><span class="stat-num" data-target="24">24</span><span class="stat-suf">/<span style="font-size:1.4rem">7</span></span></div>
+        <span class="stat-lbl t-km">បើកគ្រប់ពេល</span>
+        <span class="stat-lbl t-en">Always Open</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ABOUT ════════════ -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" alt="Sambath Mohasal Store"/>
+        <div class="about-badge">
+          <span class="about-badge-num">20+</span>
+          <span class="about-badge-lbl t-km">ឆ្នាំបទពិសោធ</span>
+          <span class="about-badge-lbl t-en">Years of Trust</span>
+        </div>
+        <div class="about-cert">
+          <span class="about-cert-icon">✅</span>
+          <span class="about-cert-text t-km">ចុះបញ្ជីស្របច្បាប់<br>នៅកម្ពុជា</span>
+          <span class="about-cert-text t-en">Legally Registered<br>in Cambodia</span>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="section-tag">
+          <span class="t-km">អំពីយើង</span>
+          <span class="t-en">About Us</span>
+        </span>
+        <h2 class="section-title">
+          <span class="t-km">ក្រុមហ៊ុន<em>ទំនុកចិត្ត</em><br>ជាង ២០ ឆ្នាំ</span>
+          <span class="t-en">Trusted for<br>Over <em>20 Years</em></span>
+        </h2>
+        <p class="about-lead t-km">
+          សម្បត្តិមហាសាល ត្រូវបានបង្កើតឡើងកាលពីជាងជាង ២០ ឆ្នាំមុន ដោយក្រុមគ្រួសារដែលស្រឡាញ់ការអភិវឌ្ឍ និង ចង់ជួយប្រជាជន ឲ្យទទួលបានគ្រឿងសំណង់ប្រណីតក្នុងតម្លៃសមរម្យ។
+        </p>
+        <p class="about-lead t-en">
+          Sambath Mohasal was founded over 20 years ago by a family passionate about development, with a mission to provide quality construction materials at affordable prices to the Cambodian people.
+        </p>
+        <p class="about-body t-km">
+          ចាប់ពីហាងតូចមួយ នៅតំបន់ រហូតដល់ការក្លាយជាអ្នកផ្គត់ផ្គង់ដ៏ទូលំទូលាយ — យើងបានផ្គត់ផ្គង់ គ្រឿងសំណង់ គ្រឿងកសិកម្ម និង គ្រឿងដែក ជូនអតិថិជនជាង ៣០០០+ នាក់ ទូទាំងប្រទេស។ ក្រុមហ៊ុនត្រូវបានចុះបញ្ជីស្របច្បាប់ ក្នុងព្រះរាជាណាចក្រកម្ពុជា ហើយប្រតិបត្តិ ២៤/៧ ដើម្បីបម្រើ​ ជូន​ អតិថិជន​ ម្ដង​ ៗ​ ។
+        </p>
+        <p class="about-body t-en">
+          From a small family shop to a comprehensive supplier — we have served 3,000+ customers nationwide with construction materials, agricultural equipment, and steel products. Legally registered in Cambodia, we operate 24/7 to serve every customer's need.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar reveal">
+            <div class="pillar-icon">✅</div>
+            <strong><span class="t-km">គុណភាព</span><span class="t-en">Quality</span></strong>
+            <span class="t-km">ផលិតផលប្រណីត ជំនួសពិតប្រាកដ</span>
+            <span class="t-en">Genuine premium products</span>
+          </div>
+          <div class="pillar reveal">
+            <div class="pillar-icon">🕐</div>
+            <strong><span class="t-km">២៤/៧</span><span class="t-en">24/7 Open</span></strong>
+            <span class="t-km">បើករៀងរាល់ថ្ងៃ</span>
+            <span class="t-en">Open every day, all day</span>
+          </div>
+          <div class="pillar reveal">
+            <div class="pillar-icon">💰</div>
+            <strong><span class="t-km">តម្លៃសមរម្យ</span><span class="t-en">Fair Price</span></strong>
+            <span class="t-km">ចរចារ ព្រមព្រៀង​</span>
+            <span class="t-en">Negotiable & competitive</span>
+          </div>
+          <div class="pillar reveal">
+            <div class="pillar-icon">🤝</div>
+            <strong><span class="t-km">ទំនុកចិត្ត</span><span class="t-en">Trusted</span></strong>
+            <span class="t-km">អតិថិជន ៣០០០+ ពេញចិត្ត</span>
+            <span class="t-en">3000+ satisfied customers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PRODUCTS ════════════ -->
+<section class="products section" id="products">
+  <div class="container">
+    <div class="s-center reveal">
+      <span class="section-tag">
+        <span class="t-km">ផលិតផលរបស់យើង</span>
+        <span class="t-en">🛒 Our Products</span>
+      </span>
+      <h2 class="section-title">
+        <span class="t-km">ផលិតផល<em>គ្រប់ប្រភេទ</em></span>
+        <span class="t-en">All <em>Product Types</em></span>
+      </h2>
+      <p class="section-sub t-km">ហាងបើក ២៤/៧ — ជ្រើសរើសប្រភេទផលិតផលខាងក្រោម</p>
+      <p class="section-sub t-en">Open 24/7 — Browse our product categories below</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="prod-tabs" style="margin-top:2rem">
+      <button class="prod-tab active" onclick="switchTab('construction',this)">
+        🏗 <span class="t-km">គ្រឿងសំណង់</span><span class="t-en">Construction</span>
+      </button>
+      <button class="prod-tab" onclick="switchTab('agriculture',this)">
+        🌾 <span class="t-km">គ្រឿងកសិកម្ម</span><span class="t-en">Agriculture</span>
+      </button>
+      <button class="prod-tab" onclick="switchTab('steel',this)">
+        ⚙️ <span class="t-km">គ្រឿងដែក</span><span class="t-en">Steel & Metal</span>
+      </button>
+    </div>
+
+    <!-- Construction Panel -->
+    <div class="cat-panel active" id="panel-construction">
+      <div class="cat-header reveal">
+        <div class="cat-icon-big">🏗</div>
+        <div class="cat-header-text">
+          <h3><span class="t-km">គ្រឿងសំណង់</span><span class="t-en">Construction Materials</span></h3>
+          <p class="t-km">គ្រួស ខ្សាច់ ថ្ម ស៊ីម៉ង់ ឥដ្ឋ ក្បឿង ធុងទឹក ការ៉ូ ហ្វីប្រូ ថ្នាំលាប បង្គន់ ឡាបូ សម្ភារៈបន្ទប់ទឹក គញ្ចក់ ស៊ីង ទ្វារ បង្អួច វីស ខ្សែភ្លើង អំពូល</p>
+          <p class="t-en">Gravel, sand, stone, cement, bricks, tiles, water tanks, floor tiles, fibre, wall paint, toilets, bathroom fixtures, mirrors, sinks, doors, windows, screws, electrical wire, bulbs & more</p>
+        </div>
+      </div>
+      <div class="prod-grid">
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-6.fna.fbcdn.net/v/t1.6435-9/39976844_262237737724147_5742259025781719040_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEFxResyoXoF6uK4CVqFlyLE3NOECDUU8ATc04QINRTwMw9_yOrAnTc8u-NtG7HnCWe74bzlY1Gbuw3P0TCRWq5&_nc_ohc=rJ4sKz2wWMAQ7kNvwFAw4wl&_nc_oc=AdrDNeHWkjx3rBQvNG4Yn0A4fvqVelOy5jviLsFYByYHXRGMXDVn7EwCTLKPv_fjyWU&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-6.fna&_nc_gid=kaZkVcns_NlXae3XW-xcNg&_nc_ss=7a3a8&oh=00_Af0Ho1OLddFuhUv2-X94aiDJ8Y5R8GamrbTz4vYvomGxNQ&oe=69F745E6" alt="Cement"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ស៊ីម៉ង់ត៍</div><div class="prod-name t-en">Cement</div><p class="prod-desc t-en">All brands, Grade A quality</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-4.fna.fbcdn.net/v/t1.6435-9/106416727_143766370643537_5285401878274271355_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeE9q9XBTWptZmk5iQ5GkqfAmVBTNNXT5OWZUFM01dPk5RJvv1ggfveEGojjpFVm8809f_w14vyMXUsTBg583poX&_nc_ohc=ONuF1hXUTCgQ7kNvwHvLPVA&_nc_oc=Adp6gs5StzjHRD6roOaEHX8EsOKYKMaiKK_envgBtRyHIgCibiKfQTdVo4yJhLBagnw&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-4.fna&_nc_gid=z2uQgrBu0YVkxFyhEThXqg&_nc_ss=7a3a8&oh=00_Af2OqdB5ZCPDZD6kr-hvVP4tUkXFSdG4YbNeBzeNKsZzVA&oe=69F77472" alt="Sand"/></div>
+          <div class="prod-body"><div class="prod-name t-km">គ្រួស · ខ្សាច់ · ថ្ម · ឥដ្ឋ</div><div class="prod-name t-en">Gravel · Sand · Stone</div><p class="prod-desc t-en">All types and grades</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-2.fna.fbcdn.net/v/t39.30808-6/527591494_122139024866647367_8009597304209917526_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeE1FddRwMg0mC1jeHHoW7RHnq5TJ6VPIQ2erlMnpU8hDWHo4KuCdoygMB22CJllHYQmDEEPAlVMMt7YLmb0CRxq&_nc_ohc=lXncJ7Rc1aIQ7kNvwGRKeHz&_nc_oc=AdoKRSDrZQ5X-x7kE4uUikdZThQ36dNKmCk2wiM9f_8dSb3Rc4oHcSbsTcwc7A7zPVA&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-2.fna&_nc_gid=nUSG6pScUuoiCcIP3s9IOw&_nc_ss=7a3a8&oh=00_Af39qIRWTXPPgVrfJkUfcjjIPXVg-aGhQrvZRSfvH1Lp2Q&oe=69D5BDE6" alt="Tiles"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ការ៉ូ</div><div class="prod-name t-en">Floor Tiles & Roofing Tiles</div></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-2.fna.fbcdn.net/v/t39.30808-6/510420743_1430802592386056_4397692882332485121_n.jpg?stp=dst-jpg_s565x565_tt6&_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFZlVVl7mOClH2ksLAk48RR6K4b7mBioz_orhvuYGKjP_rhwlumYm1iEiScNYWJRyMrkQ56V8DlYvg2Fc2iRHvu&_nc_ohc=Rrf40D6QcncQ7kNvwH9-PSS&_nc_oc=AdoiEAPlpyXep_JjytOWWs4rzCmdLiqrmNUYMl85V824t8DxB79F3SR-69eXoVh8iNs&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-2.fna&_nc_gid=_q3SKd4uHrnaWaY_rDxl2A&_nc_ss=7a3a8&oh=00_Af18_5Byrnrr6BtVcb7GKeOVZ5bs2qpSTx46AIAt07i8OA&oe=69D5CAA3" alt="Paint"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ថ្នាំលាប</div><div class="prod-name t-en">Wall Paint & Fibre</div><p class="prod-desc t-en">All colors and brands</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Roof-Tile-3149.jpg/330px-Roof-Tile-3149.jpg" alt="Roof"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ក្បឿង</div><div class="prod-name t-en">Roofing Tiles</div></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-5.fna.fbcdn.net/v/t1.6435-9/29386566_433297827127550_3425806880411222016_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGliOVNKYQKeYk62YlWQsPB71Q6sL4Akc3vVDqwvgCRzW9Kqeq0EwHrHeiMKy3nBqEZd2T0Eiy5dT1x0HRjyXOF&_nc_ohc=yNXZRSFBDwsQ7kNvwE7Tg2q&_nc_oc=Ado0GG9a9jqFn5vydaekJv65GFXFk2Q7GnKKhar0gbbl8ik0-aHl8tlc-cqcYpOxu3I&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-5.fna&_nc_gid=qSlWIb1uguVocINLdC2v6Q&_nc_ss=7a3a8&oh=00_Af2MJoAZGTyDVw1GULNk9-9V0XOXICK8SYF1V138Mmd7zQ&oe=69F74FCC" alt="Doors"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ទ្វារ · បង្អួច</div><div class="prod-name t-en">Doors & Windows</div><p class="prod-desc t-en">Wood, rubber, steel & security doors; glass windows</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://tarakampongchhnang.wordpress.com/wp-content/uploads/2013/04/toilet-equipments.jpg" alt="Bathroom"/></div>
+          <div class="prod-body"><div class="prod-name t-km">សម្ភារៈបន្ទប់ទឹក</div><div class="prod-name t-en">Bathroom Fixtures</div><p class="prod-desc t-en">Toilets, sinks, mirrors, all models</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://henghomeshop.com/wp-content/uploads/sites/11/2023/11/%E1%9E%80%E1%9F%92%E1%9E%9A%E1%9E%A0%E1%9E%98.png" alt="Electrical"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ខ្សែភ្លើង · អំពូល</div><div class="prod-name t-en">Electrical Wire & Bulbs</div><p class="prod-desc t-en">All types of wire and lighting</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agriculture Panel -->
+    <div class="cat-panel" id="panel-agriculture">
+      <div class="cat-header reveal">
+        <div class="cat-icon-big">🌾</div>
+        <div class="cat-header-text">
+          <h3><span class="t-km">គ្រឿងកសិកម្ម</span><span class="t-en">Agricultural Equipment</span></h3>
+          <p class="t-km">ទុយយោ PE អង្កាញ់ ធ្វើលូ ទន់ សេរ៉ូម · ក្បាលសាច ក្បាលវិល · គ្រឿងទុយយោ កែង តេ សុង វ៉ាន គ្រប់ Size និង ប្រភេទ</p>
+          <p class="t-en">PE pipes, wire pipes, drainage pipes, soft pipes, serum pipes, spray heads, spinning heads, pipe fittings (elbow, tee, coupling, valve) — all sizes</p>
+        </div>
+      </div>
+      <div class="prod-grid">
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr9QLxL255LF9-qWmxcRNQTpKENVsW_zYAxw&s" alt="PE Pipe"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ទុយយោ PE</div><div class="prod-name t-en">PE Pipes</div><p class="prod-desc t-en">All sizes for water pumping</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://images.khmer24.co/25-07-28/--1188280175368582896351628-e.jpg" alt="Wire Pipe"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ទុយយោអង្កាញ់</div><div class="prod-name t-en">Wire-Reinforced Pipe</div><p class="prod-desc t-en">Heavy duty, pressure resistant</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-1.fna.fbcdn.net/v/t39.30808-6/497354104_4080766812205815_3750039588248780867_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGDfUtuNefsRdjhhvVVHu2lQVjwanzl1ndBWPBqfOXWd7UDw19UPX98zK55lxBxtkZGwAzonLQg2y6KNHUYVgJE&_nc_ohc=KCRUEUv5RjYQ7kNvwHQ0xkW&_nc_oc=Adp_qPCA33dPq4qsBSwQfj7G6Cu_l9DCTZMV5ka3d2XBZNQ54X5fZVGumopZJVdpw8s&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-1.fna&_nc_gid=PNjZdtVyXS39aIxYd6-fVg&_nc_ss=7a3a8&oh=00_Af0x147msC5b9My9o0fFQqoz3zJpyT1rHRYitZR3nM3zgQ&oe=69D5C524" alt="Drain Pipe"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ទុយយោទន់</div><div class="prod-name t-en">Drainage & Soft Pipes</div><p class="prod-desc t-en">For drainage and everyday use</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-PYgglHyEWP6X1plfS0Y54bTa4lsn18d7gA&s" alt="Sprinkler"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ទុយយោសេរ៉ូម</div><div class="prod-name t-en">Serum / Chemical Pipe</div><p class="prod-desc t-en">Chemical-resistant pipes</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-6.fna.fbcdn.net/v/t39.30808-6/540675104_1446909966646465_4341857048375878594_n.jpg?stp=dst-jpg_s590x590_tt6&_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHh0FB04dTbLyVheAn41PB2167OPjC5RJXXrs4-MLlElfNibvWiSiL0JfWHBmvQqpD_YE58OpQk1Ly6zQtP0Y6r&_nc_ohc=QniAXJBlIBYQ7kNvwEG0IAY&_nc_oc=Ado_2H01RNldOjOAIlY_AD8wHl3tXbAbJgFJV8krq9upWvyjzUGSRsSbTJ6K5h60c10&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-6.fna&_nc_gid=3hjIoHzLxjtNaY6pHnWG7A&_nc_ss=7a3a8&oh=00_Af04S7WVah5ELWESs6WJ0mgMUmtu7Opmra0XzsK_ZX6q7A&oe=69D5C5BA" alt="Spray Head"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ក្បាលសាច · ក្បាលវិល</div><div class="prod-name t-en">Spray & Rotating Heads</div><p class="prod-desc t-en">All types for irrigation</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-2.fna.fbcdn.net/v/t1.6435-9/39408792_275876633140620_6774597283443900416_n.jpg?stp=dst-jpg_p206x206_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeE24kOmYqLksKSoOJ4pJC8AXPWWZjnkx9Bc9ZZmOeTH0JEgsEXsAnRPaFHAuz1Xm2SgJO5BjY1YLtdFsJ51gGfm&_nc_ohc=huwPxJ0i5NwQ7kNvwEqGZp_&_nc_oc=Adqk_LXXoewXxgd3Qe8KoJ_4Xn0iwUnzFYj6-FFLBLysfvxPVtBtMeejJvHh1cl4fVI&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-2.fna&_nc_gid=7mV9-GfPNzGxZqLFy0Xxiw&_nc_ss=7a3a8&oh=00_Af39hLRjl8Vtra3hf0c3JI2EjZvGwPgyAbaMHdkhQ9dxeA&oe=69F77B07" alt="Fittings"/></div>
+          <div class="prod-body"><div class="prod-name t-km">គ្រឿងទុយយោ</div><div class="prod-name t-en">Pipe Fittings</div><p class="prod-desc t-km">កែង · តេ · សុង · វ៉ាន គ្រប់ Size</p><p class="prod-desc t-en">Elbow, tee, coupling, valve — all sizes</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Steel Panel -->
+    <div class="cat-panel" id="panel-steel">
+      <div class="cat-header reveal">
+        <div class="cat-icon-big">⚙️</div>
+        <div class="cat-header-text">
+          <h3><span class="t-km">គ្រឿងដែក</span><span class="t-en">Steel & Metal Products</span></h3>
+          <p class="t-km">ស័ង្កសី ភ្លី · ស័ង្កសីពន្លឺ · ដែក ISI គ្រប់ Size · ដែកសរសែ · ដែក V · ដែកសន្លឹក · ដែក I · U · ក្រាល · ដែករណាប · ដែករ៉ៃ · ធូបផ្សា · ផ្លែកាត</p>
+          <p class="t-en">Zinc sheets (small/large), light zinc, flat zinc, ISI steel all sizes, wire rod, wire, V-steel, sheet metal, I-beam, U-beam, car floor steel, rebar, rail, welding rods, cutting blades & more</p>
+        </div>
+      </div>
+      <div class="prod-grid">
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-1.fna.fbcdn.net/v/t1.6435-9/87730887_1542960835852195_1656027501144571904_n.jpg?stp=dst-jpg_p180x540_tt6&_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFD-KEAke3hp4N8L1kh5VG77f66j62YqB3t_rqPrZioHWXxTZxqlHUU7K9b13baFThAUmCy-bOTw6AsteScfuG0&_nc_ohc=Q7WdFJcrbLIQ7kNvwH-vBB7&_nc_oc=AdrRz-Xs32Otv-OU1f1_hYqvaGPvWON5hDspo6MTgJGZDZjCLY5ri9qJ5n6R5K1JIOw&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-1.fna&_nc_gid=_f-0SIh57rJ_gdfpnkP4vA&_nc_ss=7a3a8&oh=00_Af2-jpP7sXxAH_jIWeSf6B8OWCeLYEOBR2ByiCjIv-sQwg&oe=69FAB2B6" alt="ISI Steel"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ដែក ISI គ្រប់ Size</div><div class="prod-name t-en">ISI Steel Rebar</div><p class="prod-desc t-en">All sizes, Grade A reinforcement</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-5.fna.fbcdn.net/v/t1.6435-9/95761824_1603578699790408_5214927678527766528_n.jpg?stp=dst-jpg_s720x720_tt6&_nc_cat=111&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeE3xgT6fN7nYK52oYEvPXGh6XMPZjYhWc_pcw9mNiFZz9IeLvWfEXYXcRIwvrEbhN48RcWGCK1ZSRyQkqO-6cx7&_nc_ohc=Q6bxhE2z3zMQ7kNvwFS4qWq&_nc_oc=Adpj-FWdLmuaCZxIs3SOHXWSA5fyYUpqFNHg1DFwIvTZEU3jiVTlgUgnVgwTfI71JJ4&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-5.fna&_nc_gid=7Z2i2L67Y-lzcMSM7MSfvQ&_nc_ss=7a3a8&oh=00_Af252cJgY2ysEo5ysqCpfXiiW569KBr-nA0xDZIFUH3p7w&oe=69FACA4A" alt="Zinc Sheet"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ស័ង្កសី គ្រប់ប្រភេទ</div><div class="prod-name t-en">Zinc Sheets</div><p class="prod-desc t-en">Corrugated, flat, translucent zinc</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://cdn.prod.website-files.com/611b9488b917391f1e0996cd/61b0c5e3461a458b218cd78b_615aa096b4c3bd276966b051_17.%2520U-channel.png" alt="Steel Beam"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ដែក I · U · ក្រាលបាតឡាន</div><div class="prod-name t-en">I-Beam · U-Beam · Floor Plate</div><p class="prod-desc t-en">Structural steel, all sizes</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-2.fna.fbcdn.net/v/t39.30808-6/475009113_644031454818354_4614299103495547624_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeG7y-3SBacPFbPcn4ncOgVCT4cF_LxPtbxPhwX8vE-1vA2dDuWG0uMA9LfI8YSOQvJnjgU3pvYHiPchnPOcZuzg&_nc_ohc=RFFs3b7wXK8Q7kNvwFZHctR&_nc_oc=AdoM9T2nlmFg-7uMiAOXV8GREiD8NhS_mE4oKXkQWYJpjE2ot0ySij-GMTiTmVj0gHc&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-2.fna&_nc_gid=kD5dicdnYxzBTRvAChFVtw&_nc_ss=7a3a8&oh=00_Af20etZwIMXxwRWynkYjvVkSwJb0sz8Pxdu0ZgqfJ0-oUw&oe=69D912AD" alt="Wire"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ដែកសរសែ · លួស · ដែក V</div><div class="prod-name t-en">Wire Rod · Wire · V-Steel</div><p class="prod-desc t-en">All gauges and grades</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://domnor.com/admin/images/product/2021-07-09-11-28-50_1.jpg?v=1" alt="Sheet Metal"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ដែកសន្លឹក · ដែករណាប</div><div class="prod-name t-en">Sheet Metal & Rebar</div><p class="prod-desc t-en">Flat sheets and rebar for construction</p></div>
+        </div>
+        <div class="prod-card reveal">
+          <div class="prod-img"><img src="https://z-p3-scontent.fpnh5-2.fna.fbcdn.net/v/t1.6435-9/51947645_637755226680759_7256999046533873664_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeF13uFfHdObUCqtBKxdwxACf8t8I7jMgDx_y3wjuMyAPLy7FYmLUvs0MZJ6OdTcJ66Ld4EQKXhNEytEd1sTaMpJ&_nc_ohc=AVrkXUQdnGQQ7kNvwGBa45Z&_nc_oc=AdrYvBiYUhaAe3kTBOUNDQ6FW5CmP42ZEnC_nCfe6uRXO3579WNP7J5bjLuA0OllR-A&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-2.fna&_nc_gid=du1IvT3os39xdJyxdYKsQQ&_nc_ss=7a3a8&oh=00_Af1XKckLbMkcAhqUH1EaP3rGZiQiJCIoECd48g0R67bOdQ&oe=69FADD9F" alt="Welding"/></div>
+          <div class="prod-body"><div class="prod-name t-km">ធូបផ្សា · ផ្លែកាត</div><div class="prod-name t-en">Welding Rods & Cutting Blades</div><p class="prod-desc t-en">All types, small & large</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ WHY CHOOSE US ════════════ -->
+<section class="why section" id="why">
+  <div class="container">
+    <div class="s-center reveal">
+      <span class="section-tag">
+        <span class="t-km">⭐ ហេតុអ្វីជ្រើសយើង</span>
+        <span class="t-en">⭐ Why Choose Us</span>
+      </span>
+      <h2 class="section-title">
+        <span class="t-km">យើង​<em>ខុស​ប្លែក</em>​ ពី​ ហាង​ ផ្សេង</span>
+        <span class="t-en">What Makes Us <em>Different</em></span>
+      </h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🕐</span>
+        <h4><span class="t-km">បើក ២៤/៧</span><span class="t-en">Open 24/7</span></h4>
+        <p class="t-km">យើងបើកដំណើរការ ២៤ ម៉ោង ៧ ថ្ងៃ/សប្ដាហ៍ — ទិញបានគ្រប់ពេល ជាមួយ ឬ ពេលយប់</p>
+        <p class="t-en">We operate 24 hours, 7 days a week — shop anytime, day or night, whenever you need materials.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">📦</span>
+        <h4><span class="t-km">ផលិតផលគ្រប់ប្រភេទ</span><span class="t-en">Everything in One Place</span></h4>
+        <p class="t-km">គ្រឿងសំណង់ · គ្រឿងកសិកម្ម · គ្រឿងដែក — ១០០+ ប្រភេទ នៅ ហាង​ ១ តែ​ ប៉ុណ្ណោះ</p>
+        <p class="t-en">Construction, agriculture, steel — 100+ product types all under one roof. No need to shop around.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">✅</span>
+        <h4><span class="t-km">ចុះបញ្ជីស្របច្បាប់</span><span class="t-en">Legally Certified</span></h4>
+        <p class="t-km">ក្រុមហ៊ុនត្រូវបានចុះបញ្ជី ស្របតាមច្បាប់ ព្រះរាជាណាចក្រកម្ពុជា — ទុកចិត្តបាន</p>
+        <p class="t-en">Officially registered and certified business in the Kingdom of Cambodia — shop with full confidence.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">💬</span>
+        <h4><span class="t-km">ប្រឹក្សាឥតគិតថ្លៃ</span><span class="t-en">Free Consultation</span></h4>
+        <p class="t-km">ក្រុមការងាររបស់យើង ត្រៀម​ ណែ​ នាំ​ ជ្រើស​ ប្រភេទ size ត្រឹម​ ត្រូវ ឥតគិតថ្លៃ</p>
+        <p class="t-en">Our team is ready to help you choose the right product type and size — free of charge.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🤝</span>
+        <h4><span class="t-km">ចរចាតម្លៃ</span><span class="t-en">Negotiable Prices</span></h4>
+        <p class="t-km">តម្លៃ​ ចរចា​ ព្រម​ ព្រៀង​ — ចំពោះ​ Order ធំ​ ទទួល​ បាន​ ការ​ ផ្ដល់​ ជូន​ ពិ​ សេស</p>
+        <p class="t-en">Prices are negotiable — bulk orders get special discounts. Come talk to us!</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🏆</span>
+        <h4><span class="t-km">ជាង ២០ ឆ្នាំ</span><span class="t-en">20+ Years Experience</span></h4>
+        <p class="t-km">បទពិសោធជាង ២០ ឆ្នាំ — ជំនួយ​ ណែ​ នាំ​ ប្រកប​ ដោយ​ ជំនាញ​</p>
+        <p class="t-en">Over 20 years of expertise in the construction materials industry — you're in trusted hands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CTA ════════════ -->
+<div class="cta">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="reveal">
+      <h2 class="t-km" style="padding-bottom: 50px;">ចង់​ <em>ចាប់ផ្ដើម</em>​ គម្រោង​ ?</h2>
+      <h2 class="t-en">Ready to <em>Start</em> Your Project?</h2>
+      <div class="cta-btns">
+        <a href="tel:012439073" class="btn btn-gold btn-lg">📞 012 439 073</a>
+        <a href="https://t.me/sambathmohasal" target="_blank" class="btn btn-outline btn-lg" style="border-color:#229ED9;color:#229ED9">
+          ✈️ Telegram
+        </a>
+        <a href="#contact" class="btn btn-outline btn-lg">
+          <span class="t-km">ទីតាំងហាង</span><span class="t-en">Find Our Store</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <span class="section-tag">
+          <span class="t-km">📍 ទំនាក់ទំនង</span>
+          <span class="t-en">📍 Contact Us</span>
+        </span>
+        <h2 class="section-title">
+          <span class="t-km">ទំ​ ណាក់​ ទំ​ នង​ <em>យើង</em></span>
+          <span class="t-en">Get In <em>Touch</em></span>
+        </h2>
+        <p class="t-km">ហាងបើក ២៤/៧ — ទំនាក់ទំនងផ្ទាល់ ឬ​ Telegram</p>
+        <p class="t-en">Store open 24/7 — Contact us directly or via Telegram</p>
+        <br/>
+        <div class="contact-details">
+          <div class="cd">
+            <span class="cd-icon">📞</span>
+            <div class="cd-body">
+              <strong><span class="t-km">លេខទូរស័ព្ទ</span><span class="t-en">Phone Numbers</span></strong>
+              <a href="tel:012439073">012 439 073</a>
+              <a href="tel:016439073">016 439 073</a>
+              <a href="tel:0718522555">071 852 2555</a>
+            </div>
+          </div>
+          <div class="cd">
+            <span class="cd-icon">✈️</span>
+            <div class="cd-body">
+              <strong>Telegram</strong>
+              <span>012 439 073</span>
+              <a href="https://t.me/sambathmohasal" target="_blank" class="tg-btn" style="background-color: transparent; border-radius: 10px; border :3px solid #1a8dc0;">
+                ✈️ <span class="t-km">ចូល Telegram</span><span class="t-en">Open Telegram</span>
+              </a>
+            </div>
+          </div>
+          <div class="cd">
+            <span class="cd-icon">🕐</span>
+            <div class="cd-body">
+              <strong><span class="t-km">ម៉ោងធ្វើការ</span><span class="t-en">Working Hours</span></strong>
+              <span class="t-km" style="color:var(--gold);font-weight:700">បើក ២៤ ម៉ោង / ៧ ថ្ងៃ / ១២ ខែ</span>
+            </div>
+          </div>
+          <div class="cd">
+            <span class="cd-icon">📍</span>
+            <div class="cd-body">
+              <strong><span class="t-km">អាសយដ្ឋាន</span><span class="t-en">Address</span></strong>
+              <a href="https://maps.app.goo.gl/49w5FgxNjCyipPvH9" target="_blank" style="color:var(--gold)">
+                <span class="t-km">មើលនៅ Google Maps →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Map -->
+      <div class="reveal">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!4v1775179476329!6m8!1m7!1sTHWgRDOr-wQ2iLsRcvGn6g!2m2!1d12.36491666968378!2d105.5871210599737!3f70.36994820211757!4f0.5831741485439608!5f0.7820865974627469"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div style="margin-top:1rem;padding:1.2rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;gap:1rem">
+          <span style="font-size:2rem">🏗</span>
+          <div>
+            <div style="font-family:var(--font-display);font-size:.95rem;color:var(--white)" class="t-km">សម្បត្តិមហាសាល</div>
+            <div style="font-family:var(--font-display);font-size:.95rem;color:var(--white)" class="t-en">Sambath Mohasal Store</div>
+            <div style="font-size:.95rem;color:var(--muted)" class="t-km">បើក ២៤/៧ — ចូល Waze / Google Maps</div>
+            <div style="font-size:.95rem;color:var(--muted)" class="t-en">Open 24/7 — Navigate via Google Maps</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <div class="nav-logo-icon">🏗</div>
+          <span class="t-km">សម្បត្តិមហាសាល</span>
+          <span class="t-en">Sambath Mohasal</span>
+        </div>
+        <p class="t-km">ហាងលក់គ្រឿងសំណង់ · គ្រឿងកសិកម្ម · គ្រឿងដែក — បើក ២៤/៧ ។ ចុះបញ្ជី​ ស្រប​ ច្បាប់​ ព្រះ​ រាជ​ ណា​ ចក្រ​ កម្ពុជា។</p>
+        <p class="t-en">Supplier of construction materials, agricultural equipment & steel products — Open 24/7. Legally registered in Cambodia.</p>
+        <div class="footer-social" style="margin-top:1rem">
+          <a href="https://t.me/sambathmohasal" class="social-btn" target="_blank" title="Telegram">TG</a>
+          <a href="tel:012439073" class="social-btn" title="Call">📞</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5><span class="t-km">គ្រឿងសំណង់</span><span class="t-en">Construction</span></h5>
+        <ul>
+          <li><a href="#products"><span class="t-km">ស៊ីម៉ង់ · ថ្ម · ខ្សាច់</span><span class="t-en">Cement · Stone · Sand</span></a></li>
+          <li><a href="#products"><span class="t-km">ឥដ្ឋ · ក្បឿង · ការ៉ូ</span><span class="t-en">Bricks · Tiles</span></a></li>
+          <li><a href="#products"><span class="t-km">ធុងទឹក · ហ្វីប្រូ</span><span class="t-en">Water Tanks · Fibre</span></a></li>
+          <li><a href="#products"><span class="t-km">ទ្វារ · បង្អួច</span><span class="t-en">Doors · Windows</span></a></li>
+          <li><a href="#products"><span class="t-km">ខ្សែភ្លើង · អំពូល</span><span class="t-en">Wire · Bulbs</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5><span class="t-km">គ្រឿងដែក · កសិកម្ម</span><span class="t-en">Steel · Agriculture</span></h5>
+        <ul>
+          <li><a href="#products"><span class="t-km">ដែក ISI · ស័ង្កសី</span><span class="t-en">ISI Steel · Zinc</span></a></li>
+          <li><a href="#products"><span class="t-km">ដែក I · U · ក្រាល</span><span class="t-en">I-Beam · U-Beam</span></a></li>
+          <li><a href="#products"><span class="t-km">ធូបផ្សា · ផ្លែកាត</span><span class="t-en">Welding · Blades</span></a></li>
+          <li><a href="#products"><span class="t-km">ទុយយោ PE · អង្កាញ់</span><span class="t-en">PE Pipes · Wire Pipe</span></a></li>
+          <li><a href="#products"><span class="t-km">ក្បាលសាច · ក្បាលវិល</span><span class="t-en">Spray Heads</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5><span class="t-km">ទំនាក់ទំនង</span><span class="t-en">Contact</span></h5>
+        <ul>
+          <li><a href="tel:012439073">📞 012 439 073</a></li>
+          <li><a href="tel:016439073">📞 016 439 073</a></li>
+          <li><a href="tel:0718522555">📞 071 852 2555</a></li>
+          <li><a href="https://t.me/sambathmohasal" target="_blank">✈️ Telegram</a></li>
+          <li><a href="https://maps.app.goo.gl/49w5FgxNjCyipPvH9" target="_blank">📍 Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="t-km">© 2025 សម្បត្តិមហាសាល — រក្សាសិទ្ធិគ្រប់យ៉ាង · ចុះបញ្ជីស្របច្បាប់ក្នុងកម្ពុជា</p>
+      <p class="t-en">© 2025 Sambath Mohasal — All Rights Reserved · Legally Registered in Cambodia</p>
+      <p style="color:var(--gold);font-size:.88rem">⏰ <span class="t-km">បើក ២៤/៧</span><span class="t-en">Open 24/7</span> · 📞 012 439 073</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════ JAVASCRIPT ════════════ -->
+<script>
+// ── NAVBAR SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('nav-call').style.display = window.scrollY > 200 ? 'inline-flex' : 'none';
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── PRODUCT TABS ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.cat-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.prod-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  // Re-trigger reveal for newly shown cards
+  document.querySelectorAll('#panel-' + id + ' .reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.06}s`;
+    el.classList.remove('visible');
+    setTimeout(() => el.classList.add('visible'), 50);
+  });
+}
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+reveals.forEach((el, i) => { el.style.transitionDelay = `${(i % 6) * 0.07}s`; });
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+reveals.forEach(el => revealObs.observe(el));
+
+// ── COUNTER ANIMATION ──
+function animateCount(el) {
+  const target = parseInt(el.getAttribute('data-target'));
+  const dur = 2000;
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(eased * target).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const statsObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.currentTarget.querySelectorAll('.stat-num[data-target]').forEach(animateCount);
+      statsObs.unobserve(e.currentTarget);
+    }
+  });
+}, { threshold: 0.3 });
+const statsBanner = document.getElementById('stats');
+if (statsBanner) statsObs.observe(statsBanner);
+
+// ── PARALLAX SHAPES ──
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  document.querySelectorAll('.hs').forEach((s, i) => {
+    s.style.transform = `translateY(${sy * (0.04 + i * 0.02)}px)`;
+  });
+});
+
+// ── ACTIVE NAV LINK ──
+const navAnchors = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+const secObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAnchors.forEach(a => {
+        a.style.color = '';
+        if (a.getAttribute('href') === '#' + e.target.id) a.style.color = 'var(--gold)';
+      });
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => secObs.observe(s));
+</script>
+</body>
+</html>
